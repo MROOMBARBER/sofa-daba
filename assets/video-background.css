@@ -19,3 +19,20 @@
 .site-v3 .v3-hero-lead,.brand-v3 .hero-copy p,.site-v3 .v3-hero-note,.site-v3 .v3-breadcrumb,.site-v3 .v3-breadcrumb a,.site-v3 .v3-eyebrow,.brand-v3 .hero .kicker{color:#fff!important}
 .sc-video-host .v3-badge,.sc-video-host .v3-photo-tag,.sc-video-host .hero-stamp{display:none!important}
 @media(max-width:860px){.site-v3 .v3-hero-layout,.brand-v3 .hero-grid{min-height:620px!important;justify-content:center;align-items:center}.site-v3 .v3-hero-copy,.brand-v3 .hero-copy{padding:65px 12px!important}.site-v3 .v3-hero-photo.sc-video-host:after,.brand-v3 .hero-img.sc-video-host:after{background:rgba(8,24,20,.64)!important}}
+
+/* Persistent viewport background: one video, outside all scrolling containers. */
+html{background:#102c26}
+body.sc-fixed-active{background:transparent!important;isolation:isolate}
+.sc-fixed-layer{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:#102c26 url('/images/canape-ai.jpg') center/cover no-repeat}
+.sc-fixed-layer .sc-background-video{position:absolute!important;inset:0;width:100%!important;height:100%!important;object-fit:cover!important;opacity:0;transition:opacity .35s}
+.sc-fixed-layer.sc-video-playing .sc-background-video{opacity:1}
+.sc-fixed-layer:after{content:"";position:absolute;inset:0;background:rgba(8,24,20,.48);pointer-events:none}
+.sc-fixed-active .hero,.sc-fixed-active .v3-hero,.sc-fixed-active main{background:transparent!important}
+.sc-fixed-active .hero-img.sc-video-host,.sc-fixed-active .v3-hero-photo.sc-video-host{display:none!important}
+.sc-fixed-active main>section:not(.hero):not(.v3-hero){background:rgba(247,245,240,.82)!important}
+.sc-fixed-active main>section.v3-dark,.sc-fixed-active main>section.v3-featureline,.sc-fixed-active main>section.district,.sc-fixed-active main>section.sc-landing-strip{background:rgba(16,44,38,.80)!important}
+.sc-fixed-active .v3-split-content,.sc-fixed-active .showcase-copy{background:transparent!important}
+.sc-fixed-active .v3-card,.sc-fixed-active .option-card,.sc-fixed-active .estimate-card{background:rgba(255,255,255,.92)!important}
+.sc-fixed-active .v3-footer,.sc-fixed-active .footer{background:rgba(16,44,38,.86)!important}
+.sc-fixed-active .v3-head{background:rgba(250,249,245,.91)!important}
+@media(prefers-reduced-motion:reduce){.sc-fixed-layer video{display:none!important}}
