@@ -36,3 +36,24 @@ body.sc-fixed-active{background:transparent!important;isolation:isolate}
 .sc-fixed-active .v3-footer,.sc-fixed-active .footer{background:rgba(16,44,38,.86)!important}
 .sc-fixed-active .v3-head{background:rgba(250,249,245,.91)!important}
 @media(prefers-reduced-motion:reduce){.sc-fixed-layer video{display:none!important}}
+
+/* Clear cinema glass: keep the moving image visible between content panels. */
+body.sc-fixed-active{margin:0;color:#fff!important}
+.sc-fixed-layer:after{background:rgba(5,18,16,.22)!important}
+.sc-fixed-layer video{filter:none!important}
+body.sc-fixed-active main>section,body.sc-fixed-active .section,body.sc-fixed-active .showcase,body.sc-fixed-active .sc-proof,body.sc-fixed-active .bottom-cta,body.sc-fixed-active .sc-landing-strip,body.sc-fixed-active .v3-closing,body.sc-fixed-active .v3-featureline,body.sc-fixed-active .marquee{background:transparent!important;box-shadow:none!important}
+.sc-fixed-active :is(.titlebar,.v3-section-head,.estimate-text,.showcase-copy,.v3-split-content,.hero-copy,.v3-hero-copy,.sc-proof-lead,.guide-prose){color:#fff!important;text-shadow:0 1px 5px #000,0 2px 12px #0009}
+.sc-fixed-active :is(h1,h2,h3,.kicker,.v3-eyebrow,.sc-eyebrow,.section-sub,.v3-section-desc,.v3-gallery-note,.seo-helper,.sc-price-note,.hero-meta,.guide-prose,.guide-prose h2,.guide-links a){color:#fff!important;text-shadow:0 1px 5px #000,0 2px 12px #0009}
+.sc-fixed-active :is(.v3-card,.option-card,.estimate-card,.step,.v3-step,.seo-service-links>a,.areas>a,.v3-areas>a,.faq details,.v3-faq details,.sc-photo figcaption,.v3-featureline-grid>div,.mini-stat){background:rgba(9,28,25,.66)!important;border:1px solid rgba(255,255,255,.32)!important;color:#fff!important;box-shadow:0 8px 24px #0002!important;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.sc-fixed-active :is(.v3-card,.option-card,.estimate-card,.step,.v3-step,.seo-service-links>a,.faq details,.v3-faq details,.sc-photo figcaption,.v3-featureline-grid>div) :is(h2,h3,p,span,strong,small,b,summary,label,.legal,.v3-price,.v3-card-no){color:#fff!important}
+.sc-fixed-active :is(.v3-price,.v3-card-no,.step-index,.seo-service-links>a b){color:#ffe1a1!important}
+.sc-fixed-active .estimate-card :is(input,select,textarea){background:#fff!important;color:#173a34!important}
+.sc-fixed-active .estimate-card :is(.estimate-row,.totalbar,.counter){background:rgba(9,28,25,.48)!important;color:#fff!important}
+.sc-fixed-active .estimate-card .counter button{background:#fff!important;color:#173a34!important}
+.sc-fixed-active .v3-btn-outline{background:rgba(9,28,25,.65)!important;color:#fff!important;border-color:#ffffff80!important}
+.sc-fixed-active .v3-head{background:rgba(9,28,25,.82)!important;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.sc-fixed-active .v3-head :is(.v3-brand-text strong,.v3-brand-text small,.v3-nav-links a,.v3-hamb){color:#fff!important}
+.sc-fixed-active .v3-topline,.sc-fixed-active .v3-footer,.sc-fixed-active .footer{background:rgba(9,28,25,.70)!important}
+.sc-fixed-active .guide-table{background:rgba(9,28,25,.72)!important;color:#fff!important}
+.sc-fixed-active .guide-table td{color:#fff!important}
+@media(max-width:860px){.sc-fixed-active .v3-nav-links{background:#102c26!important}.sc-fixed-layer:after{background:rgba(5,18,16,.25)!important}}
