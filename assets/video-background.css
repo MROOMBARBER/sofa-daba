@@ -1,6 +1,6 @@
 /* Background video enhancement: existing image remains the poster/fallback. */
 .v3-video-host,.hero-img.sc-video-host{position:relative;isolation:isolate;overflow:hidden}
-.v3-video-host>.sc-background-video,.hero-img.sc-video-host>.sc-background-video{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important;opacity:0;z-index:0!important;pointer-events:none;transition:opacity .35s ease}
+.v3-video-host>.sc-background-video,.hero-img.sc-video-host>.sc-background-video{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important;opacity:0;z-index:1!important;pointer-events:none;transition:opacity .35s ease}
 .v3-video-host.sc-video-playing>.sc-background-video,.hero-img.sc-video-host.sc-video-playing>.sc-background-video{opacity:1!important}
 .v3-video-host>img:not(.sc-background-video),.hero-img.sc-video-host>img{position:relative;z-index:0}
 .v3-video-host>.v3-photo-tag,.v3-video-host>.v3-badge{z-index:3!important}
