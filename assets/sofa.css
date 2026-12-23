@@ -257,3 +257,15 @@ td{font-weight:800;white-space:nowrap;text-align:right;color:#85541d}
  .related{padding-block:32px}
 }
 .guide+#galerie-avant-apres{padding-top:0}
+
+/* Optional Google Ads measurement, independent from contact/booking. */
+.sc-consent[hidden]{display:none!important}
+.sc-consent{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:80;box-sizing:border-box;max-width:390px;width:calc(100% - 32px);padding:17px 18px;border:1px solid #dce3dd;border-radius:15px;background:#fffefa;color:#133d34;box-shadow:0 10px 40px #133d3429;font:inherit;line-height:1.4}
+.sc-consent strong{display:block;font-size:16px;margin-bottom:5px}
+.sc-consent p{font-size:13px;color:#475750;margin:0 0 12px;line-height:1.5}
+.sc-consent-actions{display:flex;gap:8px}
+.sc-consent-actions button{flex:1;font:inherit;font-size:14px;font-weight:700;padding:9px 14px;border:1px solid #15634d;border-radius:9px;cursor:pointer;background:#fff;color:#15634d}
+.sc-consent-actions button[data-consent="granted"]{background:#15634d;color:white}
+.sc-consent>a{display:block;font-size:12px;text-decoration:underline;margin-top:9px;color:#475750}
+.sc-consent-settings{display:block;margin:12px auto 0;background:none;border:0;padding:4px;font:inherit;font-size:12px;color:inherit;text-decoration:underline;cursor:pointer}
+.sc-consent button:focus-visible,.sc-consent-settings:focus-visible{outline:2px solid #1b8466;outline-offset:3px}

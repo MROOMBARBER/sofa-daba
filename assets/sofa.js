@@ -1,4 +1,97 @@
 'use strict';
+
+// Sofa Clean: conversion measurement is optional and never blocks WhatsApp.
+(() => {
+  const TAG = 'AW-18651624825';
+  const CONVERSION = 'AW-18651624825/2yIHCJHK29IdEPnq5L1F';
+  const KEY = 'sofaclean_ads_consent_v1';
+  const TTL = 180 * 24 * 60 * 60 * 1000;
+  const denied = {ad_storage:'denied',analytics_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'};
+  const granted = {...denied,ad_storage:'granted',ad_user_data:'granted'};
+  let consent = null;
+  let loaded = false;
+  try {
+    const saved = JSON.parse(localStorage.getItem(KEY) || 'null');
+    if (saved && Date.now() - saved.time < TTL && ['granted','denied'].includes(saved.value)) consent = saved.value;
+  } catch (_) {}
+  const loadTag = () => {
+    if (loaded) return;
+    loaded = true;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = window.gtag || function(){window.dataLayer.push(arguments);};
+    window.gtag('consent','default',denied);
+    window.gtag('consent','update',granted);
+    window.gtag('js',new Date());
+    window.gtag('config',TAG,{allow_google_signals:false,allow_ad_personalization_signals:false,send_page_view:false});
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = 'https://www.googletagmanager.com/gtag/js?id=' + TAG;
+    document.head.appendChild(script);
+  };
+
+  // All existing WhatsApp entry points (including the price calculator) stay intact.
+  const isWhatsApp = link => {
+    try {
+      const url = new URL(link.href, location.href);
+      return url.protocol === 'https:' && (
+        (url.hostname === 'wa.me' && url.pathname.replace(/\/$/,'') === '/212661389143') ||
+        (url.hostname === 'api.whatsapp.com' && url.searchParams.get('phone') === '212661389143')
+      );
+    } catch (_) { return false; }
+  };
+  for (const a of document.querySelectorAll('a[href]')) {
+    if (isWhatsApp(a)) {
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+    }
+  }
+  document.addEventListener('click', e => {
+    const a = e.target instanceof Element ? e.target.closest('a[href]') : null;
+    if (!a || a.getAttribute('aria-disabled') === 'true' || !isWhatsApp(a)) return;
+    if (consent !== 'granted' || typeof window.gtag !== 'function') return;
+    // Only the conversion ID is sent; no enquiry text, date, price, or customer details.
+    window.gtag('event','conversion',{send_to:CONVERSION,value:0,currency:'MAD'});
+  }, {capture:true,passive:true});
+
+  const banner = document.createElement('section');
+  banner.className = 'sc-consent';
+  banner.setAttribute('aria-label','Préférences de confidentialité');
+  banner.hidden = consent !== null;
+  banner.innerHTML = '<strong>Mesure des publicités</strong><p>Avec votre accord, Google Ads mesure les clics de contact WhatsApp pour améliorer nos campagnes. Le contenu de vos messages n’est pas transmis. Vous pouvez refuser et utiliser le site normalement.</p><div class="sc-consent-actions"><button type="button" data-consent="denied">Refuser</button><button type="button" data-consent="granted">Accepter</button></div><a href="https://policies.google.com/privacy?hl=fr" target="_blank" rel="noopener noreferrer">Confidentialité Google</a>';
+  document.body.appendChild(banner);
+  function choose(value) {
+    consent = value;
+    try { localStorage.setItem(KEY, JSON.stringify({value,time:Date.now()})); } catch (_) {}
+    banner.hidden = true;
+    if (value === 'granted') {
+      if (loaded) window.gtag('consent','update',granted);
+      else loadTag();
+    } else if (loaded) {
+      window.gtag('consent','update',denied);
+      // Clear only Google Ads first-party attribution cookies on this site.
+      for (const part of document.cookie.split(';')) {
+        const name = part.split('=')[0].trim();
+        if (!/^_gcl_[a-zA-Z0-9_]+$/.test(name)) continue;
+        document.cookie = name + '=; Max-Age=0; path=/; SameSite=Lax; Secure';
+        document.cookie = name + '=; Max-Age=0; path=/; domain=sofaclean.ma; SameSite=Lax; Secure';
+      }
+    }
+  }
+  banner.querySelectorAll('[data-consent]').forEach(button => {
+    button.addEventListener('click',() => choose(button.dataset.consent));
+  });
+  const settings = document.createElement('button');
+  settings.type = 'button';
+  settings.className = 'sc-consent-settings';
+  settings.textContent = 'Préférences de confidentialité';
+  settings.addEventListener('click',() => {
+    banner.hidden = false;
+    banner.querySelector('button').focus();
+  });
+  (document.querySelector('footer .copy') || document.querySelector('footer') || document.body).appendChild(settings);
+  if (consent === 'granted') loadTag();
+})();
+
 const one = s => document.querySelector(s);
 const all = s => Array.from(document.querySelectorAll(s));
 const menu = one('#menu');
